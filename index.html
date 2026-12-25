@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Kalkulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="app">
+    <section class="calculator" aria-labelledby="calc-heading">
+      <header class="calc-header">
+        <h1 id="calc-heading">Kalkulator</h1>
+        <p class="calc-hint">Hasil saat <kbd>=</kbd> / <kbd>Enter</kbd></p>
+      </header>
+
+      <div class="display" role="group" aria-label="Layar kalkulator">
+        <div
+          id="expression-display"
+          class="display-expression"
+          aria-label="Ekspresi saat ini"
+        >&nbsp;</div>
+        <output
+          id="main-display"
+          class="display-value"
+          aria-live="off"
+        >0</output>
+      </div>
+
+      <p
+        id="error-banner"
+        class="error-banner"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      >
+        <span aria-hidden="true" class="error-icon">!</span>
+        <span id="error-text"></span>
+      </p>
+
+      <div class="keypad" role="group" aria-label="Tombol kalkulator">
+        <button
+          type="button"
+          class="btn btn-clear"
+          data-action="clear"
+          data-key="Escape"
+          aria-label="Hapus semua (AC)"
+        >AC</button>
+
+        <button
+          type="button"
+          class="btn btn-utility btn-span-2"
+          data-action="backspace"
+          data-key="Backspace"
+          aria-label="Backspace, hapus karakter terakhir"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="btn-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 5H9l-7 7 7 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/>
+            <path d="m17 9-6 6"/>
+            <path d="m11 9 6 6"/>
+          </svg>
+          <span>Backspace</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-action="operator"
+          data-value="/"
+          data-key="/"
+          aria-label="Bagi"
+        >&divide;</button>
+
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="7" data-key="7">7</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="8" data-key="8">8</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="9" data-key="9">9</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-action="operator"
+          data-value="*"
+          data-key="*"
+          aria-label="Kali"
+        >&times;</button>
+
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="4" data-key="4">4</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="5" data-key="5">5</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="6" data-key="6">6</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-action="operator"
+          data-value="-"
+          data-key="-"
+          aria-label="Kurang"
+        >&minus;</button>
+
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="1" data-key="1">1</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="2" data-key="2">2</button>
+        <button type="button" class="btn btn-digit" data-action="digit" data-value="3" data-key="3">3</button>
+        <button
+          type="button"
+          class="btn btn-operator"
+          data-action="operator"
+          data-value="+"
+          data-key="+"
+          aria-label="Tambah"
+        >+</button>
+
+        <button
+          type="button"
+          class="btn btn-digit btn-span-2"
+          data-action="digit"
+          data-value="0"
+          data-key="0"
+        >0</button>
+        <button
+          type="button"
+          class="btn btn-digit"
+          data-action="decimal"
+          data-value="."
+          data-key="."
+          aria-label="Titik desimal"
+        >.</button>
+        <button
+          type="button"
+          class="btn btn-equals"
+          data-action="equals"
+          data-key="="
+          aria-label="Sama dengan"
+        >=</button>
+      </div>
+
+      <footer class="calc-footer">
+        <details class="shortcuts">
+          <summary>Pintasan keyboard</summary>
+          <dl class="shortcut-list">
+            <div>
+              <dt><kbd>0</kbd>&ndash;<kbd>9</kbd>, <kbd>.</kbd></dt>
+              <dd>Angka dan desimal</dd>
+            </div>
+            <div>
+              <dt><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd></dt>
+              <dd>Tambah, kurang, kali, bagi</dd>
+            </div>
+            <div>
+              <dt><kbd>Enter</kbd> / <kbd>=</kbd></dt>
+              <dd>Hitung hasil</dd>
+            </div>
+            <div>
+              <dt><kbd>Backspace</kbd></dt>
+              <dd>Hapus karakter terakhir</dd>
+            </div>
+            <div>
+              <dt><kbd>Esc</kbd> / <kbd>C</kbd></dt>
+              <dd>Reset kalkulator</dd>
+            </div>
+          </dl>
+        </details>
+      </footer>
+    </section>
+  </main>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
